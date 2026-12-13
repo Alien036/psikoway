@@ -46,21 +46,21 @@ a, a:link, a:visited, a:hover, a:active, a:focus {
 }
 
 body {
-    background-color: #090503; 
+    background-color: #120f07; 
     color: var(--text-light);
     padding: 0; 
     overflow-x: clip;
 }
 
-/* --- SABİT VİDEO ARKA PLAN & KOYU KEHRİBAR GEÇİŞİ --- */
+/* --- SABİT VİDEO ARKA PLAN & SICAK SARIMSI ALTIN GEÇİŞİ --- */
 .amber-dark-backdrop {
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: radial-gradient(ellipse 90% 65% at 50% 25%, #2a1506 0%, #170c04 45%, #0c0602 80%, #050301 100%);
-    background-color: #0c0602;
+    background: radial-gradient(ellipse 95% 70% at 50% 22%, #4a3d1a 0%, #2e250f 40%, #1a1508 75%, #0f0c05 100%);
+    background-color: #141006;
     z-index: -3;
     opacity: 0;
     transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -95,14 +95,14 @@ body {
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: rgba(0, 0, 0, 0.55); 
+    background: rgba(18, 15, 7, 0.48); 
     z-index: -1;
     transition: background 1.4s ease;
     pointer-events: none;
 }
 
 .video-overlay.overlay-amber-tint {
-    background: radial-gradient(circle at 50% 35%, rgba(190, 85, 8, 0.1) 0%, rgba(0, 0, 0, 0.55) 100%);
+    background: radial-gradient(ellipse 85% 65% at 50% 28%, rgba(218, 186, 98, 0.16) 0%, rgba(168, 138, 62, 0.08) 45%, rgba(12, 10, 4, 0.52) 100%);
 }
 
 /* --- İLK EKRAN BÖLÜMÜ --- */
