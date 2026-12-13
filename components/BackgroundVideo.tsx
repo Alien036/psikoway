@@ -4,9 +4,10 @@ import React, { useState, useRef, useEffect } from "react";
 
 interface BackgroundVideoProps {
   src?: string;
+  noOverlay?: boolean;
 }
 
-export default function BackgroundVideo({ src = "/arkaplan.mp4" }: BackgroundVideoProps) {
+export default function BackgroundVideo({ src = "/arkaplan.mp4", noOverlay = false }: BackgroundVideoProps) {
   const [videoFallback, setVideoFallback] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -57,10 +58,12 @@ export default function BackgroundVideo({ src = "/arkaplan.mp4" }: BackgroundVid
       )}
 
       {/* 3. Şık Karartma / Atmosfer Katmanı */}
-      <div 
-        className={`video-overlay ${videoFallback ? "overlay-amber-tint" : ""}`} 
-        aria-hidden="true" 
-      />
+      {!noOverlay && (
+        <div 
+          className={`video-overlay ${videoFallback ? "overlay-amber-tint" : ""}`} 
+          aria-hidden="true" 
+        />
+      )}
     </>
   );
 }

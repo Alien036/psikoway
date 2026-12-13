@@ -26,7 +26,7 @@ export default function Home() {
   return (
     <>
       {/* Kehribar Geçişli Video Arka Plan */}
-      <BackgroundVideo />
+      <BackgroundVideo noOverlay />
 
       {/* Ekranın En Üstünde Sabit Kalan Menü */}
       <Navbar />
