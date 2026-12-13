@@ -7,29 +7,34 @@ interface BackgroundVideoProps {
 }
 
 export default function BackgroundVideo({ src = "/arkaplan.mp4" }: BackgroundVideoProps) {
-  // Varsayılan olarak true başlatıp yalnızca masaüstünde ilk açılışta videoyu oynatıyoruz;
-  // böylece mobilde ve sayfa geçişlerinde tam ekran video decode kaynaklı kasma tamamen engellenir.
-  const [videoEnded, setVideoEnded] = useState(true);
+  const [videoEnded, setVideoEnded] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const isMobile = window.innerWidth <= 768;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const alreadyPlayed = sessionStorage.getItem("psikoway_bg_video_played") === "1";
 
-    if (isMobile || prefersReducedMotion || alreadyPlayed) {
+    if (prefersReducedMotion) {
       setVideoEnded(true);
-    } else {
-      setVideoEnded(false);
+      return;
     }
-  }, []);
+
+    setVideoEnded(false);
+
+    const video = videoRef.current;
+    if (video) {
+      video.currentTime = 0;
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          setVideoEnded(true);
+        });
+      }
+    }
+  }, [src]);
 
   const markVideoFinished = () => {
     setVideoEnded(true);
-    try {
-      sessionStorage.setItem("psikoway_bg_video_played", "1");
-    } catch {}
   };
 
   const handleEnded = () => {
@@ -38,7 +43,7 @@ export default function BackgroundVideo({ src = "/arkaplan.mp4" }: BackgroundVid
 
   const handleTimeUpdate = (e: React.SyntheticEvent<HTMLVideoElement>) => {
     const video = e.currentTarget;
-    // Video son 0.3 saniyeye girdiğinde yumuşak kararma ve kehribar arka plan geçişini başlat
+    // Video son 0.3 saniyeye girdiğinde yumuşak kararma ve sıcak sarımsı arka plan geçişini başlat
     if (video.duration > 0 && video.currentTime >= video.duration - 0.3) {
       markVideoFinished();
     }
@@ -46,7 +51,7 @@ export default function BackgroundVideo({ src = "/arkaplan.mp4" }: BackgroundVid
 
   return (
     <>
-      {/* 1. Kehribar Turuncusu Koyu Arka Plan (Video bitince pürüzsüzce belirir) */}
+      {/* 1. Sıcak Sarımsı Altın Arka Plan (Video bitince pürüzsüzce belirir) */}
       <div 
         className={`amber-dark-backdrop ${videoEnded ? "active" : ""}`} 
         aria-hidden="true" 
@@ -60,9 +65,10 @@ export default function BackgroundVideo({ src = "/arkaplan.mp4" }: BackgroundVid
           autoPlay
           muted
           playsInline
-          preload="metadata"
+          preload="auto"
           onEnded={handleEnded}
           onTimeUpdate={handleTimeUpdate}
+          onError={markVideoFinished}
           className="video-bg"
           aria-hidden="true"
         />
