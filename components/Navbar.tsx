@@ -13,6 +13,8 @@ import {
   Briefcase,
   Film,
   Sparkles,
+  BarChart3,
+  Landmark,
   Mail,
   ChevronRight,
   Download
@@ -34,6 +36,8 @@ export default function Navbar() {
     { label: "Hizmetler", href: "/hizmetler", icon: Briefcase },
     { label: "Analizler", href: "/analizler", icon: Film },
     { label: "Testler", href: "/testler", icon: Sparkles },
+    { label: "Bilim & Veri", href: "/bilim-veri", icon: BarChart3 },
+    { label: "Derinlik", href: "/derinlik", icon: Landmark },
     { label: "İletişim", href: "/iletisim", icon: Mail },
   ];
 

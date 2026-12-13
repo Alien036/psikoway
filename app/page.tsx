@@ -101,7 +101,8 @@ export default function Home() {
             </Link>
 
             {/* 3. Kutu: Bilim & Veri */}
-            <div
+            <Link
+              href="/bilim-veri"
               className="category-card animate-fade-up delay-3 interactive-category-card"
               aria-label="Bilim & Veri - İstatistikler ve Psikolojik Mitler"
             >
@@ -109,7 +110,7 @@ export default function Home() {
               <div className="category-overlay">
                 <div className="category-badge-chip">
                   <BarChart3 size={13} />
-                  <span>Bilimsel Yaklaşım • Yakında</span>
+                  <span>Bilimsel Yaklaşım • Keşfet</span>
                 </div>
                 <h4>Bilim &amp; Veri</h4>
                 <p>Güncel psikoloji istatistikleri, araştırma bulguları ve doğru bilinen psikolojik mitlerin gerçekleri.</p>
@@ -118,10 +119,11 @@ export default function Home() {
                   <span className="sub-tag">Psikolojik Mitler</span>
                 </div>
               </div>
-            </div>
+            </Link>
 
             {/* 4. Kutu: Derinlik */}
-            <div
+            <Link
+              href="/derinlik"
               className="category-card animate-fade-up delay-3 interactive-category-card"
               aria-label="Derinlik - Psikolojinin Tarihçesi ve Bilim İnsanları, Din Psikolojisi"
             >
@@ -129,7 +131,7 @@ export default function Home() {
               <div className="category-overlay">
                 <div className="category-badge-chip">
                   <Landmark size={13} />
-                  <span>Kökler &amp; Perspektif • Yakında</span>
+                  <span>Kökler &amp; Perspektif • Keşfet</span>
                 </div>
                 <h4>Derinlik</h4>
                 <p>Psikoloji biliminin tarihsel yolculuğu, öncü bilim insanları ve din psikolojisi üzerine derin okumalar.</p>
@@ -138,7 +140,7 @@ export default function Home() {
                   <span className="sub-tag">Din Psikolojisi</span>
                 </div>
               </div>
-            </div>
+            </Link>
 
           </div>
         </section>
