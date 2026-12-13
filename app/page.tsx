@@ -5,7 +5,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import BackgroundVideo from "../components/BackgroundVideo";
 import Link from "next/link";
-import { ArrowRight, Compass, Sparkles, MessageSquareQuote, Film, HeartHandshake } from "lucide-react";
+import { ArrowRight, Compass, Sparkles, MessageSquareQuote, BookOpen, BarChart3, Landmark } from "lucide-react";
 
 import { subscribeToRealUserCount } from "../lib/community-stats";
 
@@ -54,75 +54,91 @@ export default function Home() {
       {/* --- AŞAĞI KAYDIRINCA GELEN BUZLU CAM BÖLÜM --- */}
       <main className="main-content">
         
-        {/* 3'LÜ GÖRSEL KATEGORİLER BÖLÜMÜ */}
+        {/* 4'LÜ GÖRSEL KATEGORİLER BÖLÜMÜ */}
         <section className="visual-categories" id="kesfet">
           <div className="categories-grid">
-            
-            {/* 1. Görsel (Psikolojik Analizler -> Dizi & Film Psikanalizleri) */}
-            <Link
-              href="/analizler"
-              className="category-card animate-fade-up delay-1 interactive-category-card"
-              aria-label="Psikolojik Analizler - IMDb Dizi ve Kült Film Karakter Psikanalizleri"
-            >
-              <img src="/kategori1.jpg" alt="Psikolojik Analizler" />
-              <div className="category-overlay">
-                <div className="category-badge-chip">
-                  <Film size={13} />
-                  <span>70 Kült Yapım • Keşfet</span>
-                </div>
-                <h4>Psikolojik Analizler</h4>
-                <p>IMDb Top 50 kült dizisi ve Joker gibi kült filmlerin psikanalitik karakter çözümlemeleri.</p>
-                <div className="category-sub-tags">
-                  <span className="sub-tag">Dizi &amp; Film Analizleri</span>
-                  <span className="sub-tag">Joker &amp; Kült Karakterler</span>
-                  <span className="sub-tag">460+ Vaka Dosyası</span>
-                </div>
-              </div>
-            </Link>
 
-            {/* 2. Görsel (Ortada: Psikolojik Testler -> Testler & Ölçekler) */}
+            {/* 1. Kutu: Testler */}
             <Link
               href="/testler"
-              className="category-card animate-fade-up delay-2 interactive-category-card"
-              aria-label="Psikolojik Testler - Kokoloji ve Kişilik Haritası Ölçekleri"
+              className="category-card animate-fade-up delay-1 interactive-category-card"
+              aria-label="Testler - Psikolojik Testler ve Kokoloji Testleri"
             >
-              <img src="/kategori_testler.jpg" alt="Psikolojik Testler" />
+              <img src="/kategori_testler.jpg" alt="Testler" />
               <div className="category-overlay">
                 <div className="category-badge-chip">
                   <Sparkles size={13} />
                   <span>Zihnini Keşfet • Teste Başla</span>
                 </div>
-                <h4>Psikolojik Testler</h4>
-                <p>Kokoloji testleri, bağlanma stilleri, anksiyete ve kişilik haritası ölçekleri ile zihnini tanı.</p>
+                <h4>Testler</h4>
+                <p>Psikolojik testler ve kokoloji testleri ile kişilik haritanı ve iç dünyanı keşfet.</p>
                 <div className="category-sub-tags">
+                  <span className="sub-tag">Psikolojik Testler</span>
                   <span className="sub-tag">Kokoloji Testleri</span>
-                  <span className="sub-tag">Kişilik Haritası</span>
-                  <span className="sub-tag">Bağlanma &amp; Anksiyete</span>
                 </div>
               </div>
             </Link>
 
-            {/* 3. Görsel (Psikolojik Hizmetler -> Klinik Terapi & Danışmanlık) */}
+            {/* 2. Kutu: Okuma & Analiz */}
             <Link
-              href="/hizmetler"
-              className="category-card animate-fade-up delay-3 interactive-category-card"
-              aria-label="Psikolojik Hizmetler - Bireysel Terapi, BDT ve Çift Danışmanlığı"
+              href="/analizler"
+              className="category-card animate-fade-up delay-2 interactive-category-card"
+              aria-label="Okuma & Analiz - Karakter Analizleri ve Makaleler"
             >
-              <img src="/kategori2.jpg" alt="Psikolojik Hizmetler" />
+              <img src="/kategori1.jpg" alt="Okuma & Analiz" />
               <div className="category-overlay">
                 <div className="category-badge-chip">
-                  <HeartHandshake size={13} />
-                  <span>Klinik Destek • Seans Al</span>
+                  <BookOpen size={13} />
+                  <span>İncele &amp; Oku • Keşfet</span>
                 </div>
-                <h4>Psikolojik Hizmetler</h4>
-                <p>Bireysel Terapi, BDT ve Çift Danışmanlığı alanında etik ve bilimsel psikolojik destek.</p>
+                <h4>Okuma &amp; Analiz</h4>
+                <p>Kült karakterlerin derin psikanalitik çözümlemeleri ve özenle hazırlanmış psikoloji makaleleri.</p>
                 <div className="category-sub-tags">
-                  <span className="sub-tag">Bireysel Terapi</span>
-                  <span className="sub-tag">BDT Danışmanlığı</span>
-                  <span className="sub-tag">Çift &amp; Aile Terapisi</span>
+                  <span className="sub-tag">Karakter Analizleri</span>
+                  <span className="sub-tag">Makaleler</span>
                 </div>
               </div>
             </Link>
+
+            {/* 3. Kutu: Bilim & Veri */}
+            <div
+              className="category-card animate-fade-up delay-3 interactive-category-card"
+              aria-label="Bilim & Veri - İstatistikler ve Psikolojik Mitler"
+            >
+              <img src="/kategori2.jpg" alt="Bilim & Veri" />
+              <div className="category-overlay">
+                <div className="category-badge-chip">
+                  <BarChart3 size={13} />
+                  <span>Bilimsel Yaklaşım • Yakında</span>
+                </div>
+                <h4>Bilim &amp; Veri</h4>
+                <p>Güncel psikoloji istatistikleri, araştırma bulguları ve doğru bilinen psikolojik mitlerin gerçekleri.</p>
+                <div className="category-sub-tags">
+                  <span className="sub-tag">İstatistikler</span>
+                  <span className="sub-tag">Psikolojik Mitler</span>
+                </div>
+              </div>
+            </div>
+
+            {/* 4. Kutu: Derinlik */}
+            <div
+              className="category-card animate-fade-up delay-3 interactive-category-card"
+              aria-label="Derinlik - Psikolojinin Tarihçesi ve Bilim İnsanları, Din Psikolojisi"
+            >
+              <img src="/therapies/mindfulness.jpg" alt="Derinlik" />
+              <div className="category-overlay">
+                <div className="category-badge-chip">
+                  <Landmark size={13} />
+                  <span>Kökler &amp; Perspektif • Yakında</span>
+                </div>
+                <h4>Derinlik</h4>
+                <p>Psikoloji biliminin tarihsel yolculuğu, öncü bilim insanları ve din psikolojisi üzerine derin okumalar.</p>
+                <div className="category-sub-tags">
+                  <span className="sub-tag">Psikolojinin Tarihçesi ve Bilim İnsanları</span>
+                  <span className="sub-tag">Din Psikolojisi</span>
+                </div>
+              </div>
+            </div>
 
           </div>
         </section>

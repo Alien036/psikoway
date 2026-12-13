@@ -997,7 +997,7 @@ button.btn-primary-solid:hover {
     border-top: 1px solid rgba(255,255,255,0.1);
 }
 
-/* --- YENİ 2'Lİ GÖRSEL KATEGORİLER BÖLÜMÜ --- */
+/* --- 4'LÜ GÖRSEL KATEGORİLER BÖLÜMÜ (2x2 GRID) --- */
 .visual-categories {
     max-width: 1400px;
     margin: 0 auto;
@@ -1006,14 +1006,14 @@ button.btn-primary-solid:hover {
 
 .categories-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr); 
+    grid-template-columns: repeat(2, 1fr); 
     gap: 28px; 
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 900px) {
     .categories-grid {
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 24px;
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 }
 
@@ -1022,7 +1022,7 @@ button.btn-primary-solid:hover {
     border-radius: 20px;
     overflow: hidden;
     display: block;
-    height: 460px; 
+    height: 360px; 
     text-decoration: none;
     border: 1px solid rgba(255,255,255,0.12);
     transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
